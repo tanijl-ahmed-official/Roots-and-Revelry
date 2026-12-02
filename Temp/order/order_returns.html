@@ -1,0 +1,50 @@
+{% extends 'Base/base.html' %}
+{% load static %}
+
+{% block title %}Order Returns | Roots & Revelry{% endblock %}
+
+{% block content %}
+<section class="section" id="order-returns">
+    <div class="container">
+        <span class="section__subtitle">Customer Support</span>
+        <h2 class="section__title">Order Return Request</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p style="text-align: center; font-weight: bold; margin-bottom: 1rem; color: {% if message.tags == 'error' %}red{% else %}green{% endif %};">
+                    {{ message }}
+                </p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" action="{% url 'return_order' %}" style="max-width: 520px; margin: 2rem auto; display: grid; gap: 1rem; background: var(--container-color); padding: 2rem; border-radius: 1.5rem; box-shadow: 0 8px 24px hsla(19, 64%, 24%, .1);">
+            {% csrf_token %}
+
+            <input type="number"
+                   name="order_id"
+                   placeholder="Enter Your Order ID (e.g. 1, 2)"
+                   min="1"
+                   style="border: 1px solid #ddd; border-radius: .75rem; padding: 1rem;"
+                   required>
+
+            <textarea name="reason"
+                      placeholder="Write the reason for returning the order..."
+                      style="border: 1px solid #ddd; border-radius: .75rem; padding: 1rem;"
+                      rows="4"
+                      required></textarea>
+
+            <button type="submit" class="button" style="justify-content: center; width: 100%;">
+                Submit Return Request <i class="ri-arrow-go-back-line"></i>
+            </button>
+        </form>
+
+        <!-- রিটার্ন নীতিমালা (Return Policy) -->
+        <div style="max-width: 520px; margin: 2rem auto 0; text-align: center; font-size: var(--small-font-size);">
+            <h3 style="margin-bottom: .5rem;">Return & Refund Policy</h3>
+            <p>
+                If there are any issues within 30 minutes of receiving your food delivery, you can submit a return request using your Order ID. Our team will verify it and arrange a quick refund or replacement.
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}

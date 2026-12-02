@@ -1,0 +1,25 @@
+{% extends 'Base/base.html' %}
+{% load static %}
+
+{% block title %}Reservation | Roots & Revelry{% endblock %}
+
+{% block content %}
+<section class="section" id="reservation">
+    <div class="container">
+        <span class="section__subtitle">Book A Table</span>
+        <h2 class="section__title">Make Your Reservation</h2>
+
+        <form method="POST" action="" style="max-width: 500px; margin: 2rem auto; display: grid; gap: 1rem;">
+            {% csrf_token %}
+            <input type="text" name="name" placeholder="Your Full Name" required style="padding: 1rem; border-radius: .5rem; border: 1px solid #ccc;">
+            <input type="tel" name="phone" placeholder="Phone Number" required style="padding: 1rem; border-radius: .5rem; border: 1px solid #ccc;">
+            <input type="number" name="guests" placeholder="Number of Guests" min="1" max="20" required style="padding: 1rem; border-radius: .5rem; border: 1px solid #ccc;">
+            <input type="date" name="date" required style="padding: 1rem; border-radius: .5rem; border: 1px solid #ccc;">
+            <input type="time" name="time" required style="padding: 1rem; border-radius: .5rem; border: 1px solid #ccc;">
+            <button type="submit" class="button" style="justify-content: center;">
+                Confirm Booking <i class="ri-calendar-check-line"></i>
+            </button>
+        </form>
+    </div>
+</section>
+{% endblock %}

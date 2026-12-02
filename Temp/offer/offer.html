@@ -1,0 +1,59 @@
+{% extends 'Base/base.html' %}
+{% load static %}
+
+{% block title %}Special Offers | Roots & Revelry{% endblock %}
+
+{% block content %}
+
+<section class="section">
+    <div class="container">
+
+        <span class="section__subtitle">Special Offers</span>
+        <h2 class="section__title">Today's Best Deals</h2>
+
+        <div class="popular__container grid">
+
+            <article class="popular__card">
+                <img src="{% static 'img/popular-onigiri.png' %}"
+                     class="popular__img" alt="Combo meal">
+
+                <h3 class="popular__name">Food Combo</h3>
+
+                <p class="popular__description">
+                    Get a delicious food combo at a special price.
+                </p>
+
+                <span class="popular__price">
+                    $20 <del>$30</del>
+                </span>
+
+                <a href="{% url 'order' %}" class="button">
+                    Grab Offer
+                </a>
+            </article>
+
+            <article class="popular__card">
+                <img src="{% static 'img/popular-sushi-rolls.png' %}"
+                     class="popular__img" alt="Special sushi">
+
+                <h3 class="popular__name">Special Sushi Offer</h3>
+
+                <p class="popular__description">
+                    Enjoy our special sushi with a discount.
+                </p>
+
+                <span class="popular__price">
+                    $15 <del>$25</del>
+                </span>
+
+                <a href="{% url 'order' %}" class="button">
+                    Grab Offer
+                </a>
+            </article>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

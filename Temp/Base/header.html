@@ -1,0 +1,42 @@
+{% load static %}
+<header class="header" id="header">
+    <nav class="nav container">
+        {% include 'Base/logo.html' %}
+        <ul class="nav__list grid">
+
+            <li class="nav__item">
+                <a href="{% url 'home' %}" class="nav__link">Home</a>
+            </li>
+
+            <li class="nav__item">
+                <a href="{% url 'about' %}" class="nav__link">About Us</a>
+            </li>
+
+            <li class="nav__item">
+                <a href="{% url 'popular' %}" class="nav__link">Popular</a>
+            </li>
+
+            <li class="nav__item">
+                <a href="{% url 'offer' %}" class="nav__link">Offer</a>
+            </li>
+
+            <li class="nav__item">
+                <a href="{% url 'event' %}" class="nav__link">Event</a>
+            </li>
+
+            <li class="nav__item">
+                <a href="{% url 'contact' %}" class="nav__link">Contact</a>
+            </li>
+
+            <li class="nav__item">
+                <a href="{% url 'order' %}" class="nav__link">Order</a>
+            </li>
+
+            <li class="nav__item">
+                <a href="{% url 'login' %}" class="nav__link">Login</a>
+            </li>
+
+        </ul>
+
+    </nav>
+</header>

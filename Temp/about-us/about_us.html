@@ -1,0 +1,46 @@
+{% extends 'Base/base.html' %}
+{% load static %}
+{% include 'Base/header.html' %}
+{% include 'Base/footer.html' %}
+{% block title %}About Us | Nosto Restaurant{% endblock %}
+
+{% block content %}
+
+<section class="about section" id="about">
+
+    <div class="about__container container grid">
+
+        <div class="about__data">
+            <span class="section__subtitle">About Us</span>
+
+            <h2 class="section__title about__title">
+                We Provide <br>
+                Healthy & Delicious Food
+            </h2>
+
+            <p class="about__description">
+                Welcome to Roots & Revelry Restaurant.
+                We provide delicious, fresh and healthy food
+                for our customers.
+            </p>
+
+            <p class="about__description">
+                Our goal is to provide quality food,
+                friendly service and a wonderful dining experience.
+            </p>
+
+            <a href="{% url 'order' %}" class="button">
+                Explore Our Menu
+                <i class="ri-arrow-right-line"></i>
+            </a>
+        </div>
+
+        <img src="{% static 'img/about-sushi.png' %}"
+             alt="About our restaurant"
+             class="about__img">
+
+    </div>
+
+</section>
+
+{% endblock %}

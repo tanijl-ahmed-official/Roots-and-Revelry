@@ -1,0 +1,47 @@
+{% extends 'Base/base.html' %}
+{% load static %}
+
+{% block title %}Forgot Password | Roots & Revelry{% endblock %}
+
+{% block content %}
+<section class="section" id="forgot-password">
+    <div class="container">
+        <span class="section__subtitle">Account Recovery</span>
+        <h2 class="section__title">Reset Your Password</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p style="text-align: center; font-weight: bold; margin-bottom: 1rem; color: {% if message.tags == 'error' %}red{% else %}green{% endif %};">
+                    {{ message }}
+                </p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" action="{% url 'forget_password' %}" style="max-width: 450px; margin: 2rem auto; display: grid; gap: 1rem; background: var(--container-color); padding: 2rem; border-radius: 1.5rem; box-shadow: 0 8px 24px hsla(19, 64%, 24%, .1);">
+            {% csrf_token %}
+
+            <input type="email"
+                   name="email"
+                   placeholder="Enter Your Registered Email"
+                   maxlength="30"
+                   style="border: 1px solid #ddd; border-radius: .75rem; padding: 1rem;"
+                   required>
+
+            <input type="password"
+                   name="new_password"
+                   placeholder="Enter New Password"
+                   maxlength="30"
+                   style="border: 1px solid #ddd; border-radius: .75rem; padding: 1rem;"
+                   required>
+
+            <button type="submit" class="button" style="justify-content: center; width: 100%;">
+                Reset Password <i class="ri-lock-password-line"></i>
+            </button>
+
+            <p style="text-align: center; font-size: var(--small-font-size); margin-top: .5rem;">
+                Remember your password? <a href="{% url 'login' %}" style="color: var(--first-color); font-weight: bold;">Back to Login</a>
+            </p>
+        </form>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'Base/base.html' %}
+{% include 'Base/header.html' %}
+{% include 'Base/footer.html' %}
+{% block title %}Login | Roots & Revelry{% endblock %}
+
+{% block content %}
+
+<section class="section">
+    <div class="container">
+
+        <span class="section__subtitle">Welcome Back</span>
+        <h2 class="section__title">Login</h2>
+
+        <form method="POST" class="newsletter__form">
+            {% csrf_token %}
+
+            <input type="email"
+                   name="email"
+                   placeholder="Email Address"
+                   class="newsletter__input"
+                   required>
+
+            <input type="password"
+                   name="password"
+                   placeholder="Password"
+                   class="newsletter__input"
+                   required>
+
+            <button type="submit" class="button">
+                Login
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="auth-extra-box">
+        <p>Don't have an account? <a href="{% url 'register' %}">Register</a></p>
+        <p>Or</p>
+        <a href="{% url 'forget_password' %}" class="forgot-link">Forgot Password?</a>
+    </div>
+</section>
+
+{% endblock %}

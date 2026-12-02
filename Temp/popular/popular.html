@@ -1,0 +1,58 @@
+{% extends 'Base/base.html' %}
+{% load static %}
+
+{% block title %}Popular Foods | Roots & Revelry{% endblock %}
+
+{% block content %}
+
+<section class="popular section" id="popular">
+
+    <span class="section__subtitle">Our Best Food</span>
+    <h2 class="section__title">Popular Dishes</h2>
+
+    <div class="popular__container container grid">
+
+        <article class="popular__card">
+            <img src="{% static 'img/popular-onigiri.png' %}"
+                 class="popular__img" alt="Onigiri">
+
+            <h3 class="popular__name">Onigiri</h3>
+            <span class="popular__description">Japanese Dish</span>
+            <span class="popular__price">$10.99</span>
+
+            <a href="{% url 'order' %}" class="button">
+                Order Now
+            </a>
+        </article>
+
+        <article class="popular__card">
+            <img src="{% static 'img/popular-spring-rols.png' %}"
+                 class="popular__img" alt="Spring Rolls">
+
+            <h3 class="popular__name">Spring Rolls</h3>
+            <span class="popular__description">Japanese Dish</span>
+            <span class="popular__price">$15.99</span>
+
+            <a href="{% url 'order' %}" class="button">
+                Order Now
+            </a>
+        </article>
+
+        <article class="popular__card">
+            <img src="{% static 'img/popular-sushi-rolls.png' %}"
+                 class="popular__img" alt="Sushi Rolls">
+
+            <h3 class="popular__name">Chicken Rolls</h3>
+            <span class="popular__description">Special Dish</span>
+            <span class="popular__price">$19.99</span>
+
+            <a href="{% url 'order' %}" class="button">
+                Order Now
+            </a>
+        </article>
+
+    </div>
+
+</section>
+
+{% endblock %}
